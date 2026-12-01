@@ -8,6 +8,12 @@ React and FastAPI studio for tracing nine agents from a thumbnail brief to a dow
 
 Start the golden preset in fixture mode, select a graph node to inspect its output, then download the artifact bundle. The manifest and final thumbnail make the result inspectable after the run.
 
+<details><summary>Inspect the final thumbnail and quality report</summary>
+
+![Fixture output, mobile thumbnail preview and quality report from a completed run](docs/final-artifact.png)
+
+</details>
+
 ## Run locally
 
 Node 22+ and Python 3.11+.
