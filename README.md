@@ -2,7 +2,11 @@
 
 React and FastAPI studio for tracing nine agents from a thumbnail brief to a downloadable artifact bundle.
 
-Run the golden preset in fixture mode. Nine agent roles process a fictional channel brief, produce a 1280×720 thumbnail and package the image with an artifact manifest. The UI exposes each stage and its event history.
+![Completed nine-agent run with the execution graph and artifacts](docs/completed-run.png)
+
+## Trace a complete run
+
+Start the golden preset in fixture mode, select a graph node to inspect its output, then download the artifact bundle. The manifest and final thumbnail make the result inspectable after the run.
 
 ## Run locally
 
