@@ -1,0 +1,67 @@
+{
+  "captured_at": "2026-08-07T00:00:00+00:00",
+  "channel_id": "channel_signal_room_fixture",
+  "channel_name": "Signal Room",
+  "input_manifest_sha256": "c385dd2dc1c0f511256ac903cae30b3ea2e48e36f03019c68224b9a60e0cd2dc",
+  "schemaVersion": 1,
+  "snapshot_id": "snap_golden_quickcommerce_001",
+  "source_evidence_ids": [
+    "ev_fixture_topic_001",
+    "ev_fixture_style_001"
+  ],
+  "topic_artifact_id": "art_topic_seed_001",
+  "topic_content_sha256": "59d820c9a79ecbd0c08bd502ca688a5f9af087f39fa5cb022e36cfcad3d37921",
+  "videos": [
+    {
+      "published_at": "2026-07-01T00:00:00+00:00",
+      "thumbnail_reference_id": "ref_style_01",
+      "title": "The Last Mile Is the Whole Business",
+      "transcript_artifact_id": null,
+      "video_id": "fixture-video-01",
+      "view_count": 197000
+    },
+    {
+      "published_at": "2026-07-02T00:00:00+00:00",
+      "thumbnail_reference_id": "ref_style_02",
+      "title": "Growth Without Margin?",
+      "transcript_artifact_id": null,
+      "video_id": "fixture-video-02",
+      "view_count": 214000
+    },
+    {
+      "published_at": "2026-07-03T00:00:00+00:00",
+      "thumbnail_reference_id": "ref_style_03",
+      "title": "Why Dense Cities Change the Math",
+      "transcript_artifact_id": null,
+      "video_id": "fixture-video-03",
+      "view_count": 231000
+    },
+    {
+      "published_at": "2026-07-04T00:00:00+00:00",
+      "thumbnail_reference_id": "ref_style_04",
+      "title": "The Dark Store Test",
+      "transcript_artifact_id": null,
+      "video_id": "fixture-video-04",
+      "view_count": 248000
+    },
+    {
+      "published_at": "2026-07-05T00:00:00+00:00",
+      "thumbnail_reference_id": "ref_style_05",
+      "title": "Discounts Hide the Real Cost",
+      "transcript_artifact_id": null,
+      "video_id": "fixture-video-05",
+      "view_count": 265000
+    },
+    {
+      "published_at": "2026-07-06T00:00:00+00:00",
+      "thumbnail_reference_id": "ref_style_06",
+      "title": "Convenience Has a Price",
+      "transcript_artifact_id": null,
+      "video_id": "fixture-video-06",
+      "view_count": 282000
+    }
+  ],
+  "warnings": [
+    "Synthetic fixture channel; visual observations are for workflow validation only."
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "assets": [
+    {
+      "consent_status": "not_required",
+      "content_sha256": "1e073965386a125c8c0dc2bb7bcae2a8d09f32b7e84cf18725aff9eb22c0bf73",
+      "forbidden_uses": [
+        "real-person identity claim",
+        "sponsor endorsement"
+      ],
+      "height": 1024,
+      "intended_use": "Geometric demo reference for identity",
+      "license_status": "owned",
+      "mime_type": "image/png",
+      "order_index": 0,
+      "public_demo_allowed": true,
+      "reference_id": "ref_identity_host",
+      "relative_path": "assets/identity_host.png",
+      "role": "identity",
+      "size_bytes": 7604,
+      "subject_role": "host",
+      "tag": "@ref:identity-host",
+      "trust_class": "generated",
+      "width": 1024
+    },
+    {
+      "consent_status": "not_required",
+      "content_sha256": "b0b7d188890471f1632cf4d596f151d84201a18a462039fa0090196a9d67c56a",
+      "forbidden_uses": [
+        "copying visible words",
+        "identity"
+      ],
+      "height": 720,
+      "intended_use": "Geometric demo reference for style",
+      "license_status": "owned",
+      "mime_type": "image/png",
+      "order_index": 1,
+      "public_demo_allowed": true,
+      "reference_id": "ref_style_01",
+      "relative_path": "assets/style_01.png",
+      "role": "style",
+      "size_bytes": 6233,
+      "subject_role": null,
+      "tag": "@ref:style-01",
+      "trust_class": "generated",
+      "width": 1280
+    },
+    {
+      "consent_status": "not_required",
+      "content_sha256": "c23457fe81b1af9c2a9921f1729cd9db5d917cd5e3e0183c78af7ee9c249985d",
+      "forbidden_uses": [
+        "copying visible words",
+        "identity"
+      ],
+      "height": 720,
+      "intended_use": "Geometric demo reference for style",
+      "license_status": "owned",
+      "mime_type": "image/png",
+      "order_index": 2,
+      "public_demo_allowed": true,
+      "reference_id": "ref_style_02",
+      "relative_path": "assets/style_02.png",
+      "role": "style",
+      "size_bytes": 6234,
+      "subject_role": null,
+      "tag": "@ref:style-02",
+      "trust_class": "generated",
+      "width": 1280
+    },
+    {
+      "consent_status": "not_required",
+      "content_sha256": "d952c304d64c20fb5dcbe4254e95d6729419a2031b67dcf8478d2a87ba77e0ba",
+      "forbidden_uses": [
+        "copying visible words",
+        "identity"
+      ],
+      "height": 720,
+      "intended_use": "Geometric demo reference for style",
+      "license_status": "owned",
+      "mime_type": "image/png",
+      "order_index": 3,
+      "public_demo_allowed": true,
+      "reference_id": "ref_style_03",
+      "relative_path": "assets/style_03.png",
+      "role": "style",
+      "size_bytes": 6235,
+      "subject_role": null,
+      "tag": "@ref:style-03",
+      "trust_class": "generated",
+      "width": 1280
+    },
+    {
+      "consent_status": "not_required",
+      "content_sha256": "b0b7d188890471f1632cf4d596f151d84201a18a462039fa0090196a9d67c56a",
+      "forbidden_uses": [
+        "copying visible words",
+        "identity"
+      ],
+      "height": 720,
+      "intended_use": "Geometric demo reference for style",
+      "license_status": "owned",
+      "mime_type": "image/png",
+      "order_index": 4,
+      "public_demo_allowed": true,
+      "reference_id": "ref_style_04",
+      "relative_path": "assets/style_04.png",
+      "role": "style",
+      "size_bytes": 6233,
+      "subject_role": null,
+      "tag": "@ref:style-04",
+      "trust_class": "generated",
+      "width": 1280
+    },
+    {
+      "consent_status": "not_required",
+      "content_sha256": "c23457fe81b1af9c2a9921f1729cd9db5d917cd5e3e0183c78af7ee9c249985d",
+      "forbidden_uses": [
+        "copying visible words",
+        "identity"
+      ],
+      "height": 720,
+      "intended_use": "Geometric demo reference for style",
+      "license_status": "owned",
+      "mime_type": "image/png",
+      "order_index": 5,
+      "public_demo_allowed": true,
+      "reference_id": "ref_style_05",
+      "relative_path": "assets/style_05.png",
+      "role": "style",
+      "size_bytes": 6234,
+      "subject_role": null,
+      "tag": "@ref:style-05",
+      "trust_class": "generated",
+      "width": 1280
+    },
+    {
+      "consent_status": "not_required",
+      "content_sha256": "d952c304d64c20fb5dcbe4254e95d6729419a2031b67dcf8478d2a87ba77e0ba",
+      "forbidden_uses": [
+        "copying visible words",
+        "identity"
+      ],
+      "height": 720,
+      "intended_use": "Geometric demo reference for style",
+      "license_status": "owned",
+      "mime_type": "image/png",
+      "order_index": 6,
+      "public_demo_allowed": true,
+      "reference_id": "ref_style_06",
+      "relative_path": "assets/style_06.png",
+      "role": "style",
+      "size_bytes": 6235,
+      "subject_role": null,
+      "tag": "@ref:style-06",
+      "trust_class": "generated",
+      "width": 1280
+    },
+    {
+      "consent_status": "not_required",
+      "content_sha256": "b0b7d188890471f1632cf4d596f151d84201a18a462039fa0090196a9d67c56a",
+      "forbidden_uses": [
+        "copying labels",
+        "company identity",
+        "financial fact claim"
+      ],
+      "height": 720,
+      "intended_use": "Geometric demo reference for topic",
+      "license_status": "owned",
+      "mime_type": "image/png",
+      "order_index": 7,
+      "public_demo_allowed": true,
+      "reference_id": "ref_topic_01",
+      "relative_path": "assets/topic_board.png",
+      "role": "topic",
+      "size_bytes": 6233,
+      "subject_role": null,
+      "tag": "@ref:topic-01",
+      "trust_class": "generated",
+      "width": 1280
+    }
+  ],
+  "fixture_set_id": "fixture_refs_quickcommerce_001",
+  "schemaVersion": 1
+}

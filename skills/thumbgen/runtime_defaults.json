@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "fixture": {
+    "stageDelayMs": 80,
+    "deterministicSeed": 47017,
+    "allowOpenAICalls": false
+  },
+  "managed": {
+    "allowOpenAICalls": true,
+    "textCallCap": 28,
+    "imageCallCap": 2,
+    "specialistConcurrency": 3,
+    "providerRetryCap": 2,
+    "providerTimeoutSeconds": 120
+  },
+  "publicLive": {
+    "enabledEnv": "ALLOW_PUBLIC_LIVE_RUNS",
+    "accessTokenEnv": "RELAYFORGE_DEMO_ACCESS_TOKEN",
+    "globalConcurrentRuns": 1,
+    "perSessionRunsPerHour": 3,
+    "unlockFailuresPer15Minutes": 5
+  },
+  "e2e": {
+    "barrierStage": "creative_direction",
+    "barrierDelayMs": 1500,
+    "enabledOnlyWhen": "E2E_TEST_MODE=1"
+  },
+  "uploads": {
+    "maxReferenceCount": 24,
+    "maxFileBytes": 10485760,
+    "maxTotalBytes": 52428800,
+    "allowedMimeTypes": [
+      "image/png",
+      "image/jpeg",
+      "image/webp"
+    ],
+    "maxImageWidth": 8192,
+    "maxImageHeight": 8192
+  },
+  "retention": {
+    "deleteTemporaryUploadsAfterHours": 24,
+    "deleteVerifiedArtifactsAutomatically": false
+  }
+}

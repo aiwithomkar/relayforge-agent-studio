@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "agentPaths": [
+    "/root",
+    "/root/channel-archaeologist",
+    "/root/character-librarian",
+    "/root/format-strategist",
+    "/root/creative-director",
+    "/root/prompt-director",
+    "/root/typography-designer",
+    "/root/qa-critic",
+    "/root/learning-curator"
+  ]
+}

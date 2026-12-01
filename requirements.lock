@@ -1,0 +1,15 @@
+# Resolved and verified on Python 3.14.4.
+fastapi==0.141.1
+google-genai==1.75.0
+httpx==0.28.1
+openai==2.53.0
+openai-agents==0.19.4
+pillow==12.3.0
+pydantic==2.13.4
+pydantic-settings==2.15.0
+pytest==9.1.1
+pytest-asyncio==1.4.0
+python-multipart==0.0.32
+uvicorn==0.52.1
+youtube-transcript-api==1.2.4
+yt-dlp==2026.7.4

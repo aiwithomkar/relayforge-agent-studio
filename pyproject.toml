@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relayforge-agent-studio"
+version = "0.1.0"
+description = "Artifact-first multi-agent thumbnail studio"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "python-multipart>=0.0.20,<1",
+  "pillow>=11,<13",
+  "openai>=1.60,<3",
+  "openai-agents>=0.2,<1",
+  "google-genai>=1,<2",
+  "httpx>=0.28,<1",
+  "yt-dlp>=2025.1",
+  "youtube-transcript-api>=1,<2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["app*", "skills*"]

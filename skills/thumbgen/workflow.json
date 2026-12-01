@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "workflowKey": "thumbgen-v1",
+  "displayName": "Artifact-first YouTube thumbnail studio",
+  "rootAgentPath": "/root",
+  "maxConcurrentSpecialists": 3,
+  "requiredFullAgentCount": 9,
+  "tasks": [
+    {
+      "taskKey": "etl_load",
+      "label": "Load and validate ETL snapshot",
+      "kind": "tool",
+      "agentPath": null,
+      "dependsOn": [],
+      "allowedTools": ["seed_read", "artifact_publish", "evidence_record"],
+      "inputSchemas": [],
+      "resultSchema": null,
+      "outputLogicalNames": ["etl_snapshot.json"],
+      "outputSchemas": {"etl_snapshot.json": "etl_snapshot.v1"},
+      "maxAttempts": 1,
+      "required": true
+    },
+    {
+      "taskKey": "root_open",
+      "label": "Normalize goal and open run",
+      "kind": "agent",
+      "agentPath": "/root",
+      "dependsOn": ["etl_load"],
+      "allowedTools": ["seed_read", "artifact_publish", "evidence_record"],
+      "inputSchemas": ["etl_snapshot.v1"],
+      "resultSchema": "agent_result.v1",
+      "outputLogicalNames": ["goal_contract.json"],
+      "outputSchemas": {"goal_contract.json": "goal_contract.v1"},
+      "maxAttempts": 2,
+      "required": true
+    },
+    {
+      "taskKey": "channel_archaeology",
+      "label": "Derive channel visual DNA",
+      "kind": "agent",
+      "agentPath": "/root/channel-archaeologist",
+      "dependsOn": ["root_open"],
+      "allowedTools": ["seed_read", "artifact_publish", "evidence_record"],
+      "inputSchemas": ["etl_snapshot.v1"],
+      "resultSchema": "agent_result.v1",
+      "outputLogicalNames": ["visual_dna.json"],
+      "outputSchemas": {"visual_dna.json": "visual_dna.v1"},
+      "maxAttempts": 2,
+      "required": true
+    },
+    {
+      "taskKey": "character_library",
+      "label": "Register and protect reference roles",
+      "kind": "agent",
+      "agentPath": "/root/character-librarian",
+      "dependsOn": ["root_open"],
+      "allowedTools": ["seed_read", "artifact_publish", "evidence_record"],
+      "inputSchemas": ["etl_snapshot.v1"],
+      "resultSchema": "agent_result.v1",
+      "outputLogicalNames": ["reference_manifest.json"],
+      "outputSchemas": {"reference_manifest.json": "reference_manifest.v1"},
+      "maxAttempts": 2,
+      "required": true
+    },
+    {
+      "taskKey": "format_strategy",
+      "label": "Choose thumbnail format",
+      "kind": "agent",
+      "agentPath": "/root/format-strategist",
+      "dependsOn": ["root_open"],
+      "allowedTools": ["seed_read", "artifact_publish", "evidence_record"],
+      "inputSchemas": ["etl_snapshot.v1"],
+      "resultSchema": "agent_result.v1",
+      "outputLogicalNames": ["format_decision.json"],
+      "outputSchemas": {"format_decision.json": "format_decision.v1"},
+      "maxAttempts": 2,
+      "required": true
+    },
+    {
+      "taskKey": "join_research",
+      "label": "Validate research fan-in",
+      "kind": "join",
+      "agentPath": null,
+      "dependsOn": [
+        "channel_archaeology",
+        "character_library",
+        "format_strategy"
+      ],
+      "allowedTools": [],
+      "inputSchemas": [
+        "visual_dna.v1",
+        "reference_manifest.v1",
+        "format_decision.v1"
+      ],
+      "resultSchema": null,
+      "outputLogicalNames": [],
+      "outputSchemas": {},
+      "maxAttempts": 1,
+      "required": true
+    },
+    {
+      "taskKey": "creative_direction",
+      "label": "Create evidence-backed visual concept",
+      "kind": "agent",
+      "agentPath": "/root/creative-director",
+      "dependsOn": ["join_research"],
+      "allowedTools": ["seed_read", "artifact_publish", "evidence_record"],
+      "inputSchemas": [
+        "visual_dna.v1",
+        "reference_manifest.v1",
+        "format_decision.v1"
+      ],
+      "resultSchema": "agent_result.v1",
+      "outputLogicalNames": ["creative_brief.json"],
+      "outputSchemas": {"creative_brief.json": "creative_brief.v1"},
+      "maxAttempts": 2,
+      "required": true
+    },
+    {
+      "taskKey": "prompt_direction",
+      "label": "Compile provider-neutral image prompt",
+      "kind": "agent",
+      "agentPath": "/root/prompt-director",
+      "dependsOn": ["creative_direction"],
+      "allowedTools": ["seed_read", "artifact_publish", "evidence_record"],
+      "inputSchemas": ["creative_brief.v1", "reference_manifest.v1"],
+      "resultSchema": "agent_result.v1",
+      "outputLogicalNames": ["image_prompt.md"],
+      "outputSchemas": {"image_prompt.md": null},
+      "maxAttempts": 2,
+      "required": true
+    },
+    {
+      "taskKey": "typography_design",
+      "label": "Define exact headline treatment",
+      "kind": "agent",
+      "agentPath": "/root/typography-designer",
+      "dependsOn": ["creative_direction"],
+      "allowedTools": ["seed_read", "artifact_publish", "evidence_record"],
+      "inputSchemas": ["creative_brief.v1"],
+      "resultSchema": "agent_result.v1",
+      "outputLogicalNames": ["typography_spec.json"],
+      "outputSchemas": {"typography_spec.json": "typography_spec.v1"},
+      "maxAttempts": 2,
+      "required": true
+    },
+    {
+      "taskKey": "join_generation",
+      "label": "Validate prompt and typography fan-in",
+      "kind": "join",
+      "agentPath": null,
+      "dependsOn": ["prompt_direction", "typography_design"],
+      "allowedTools": [],
+      "inputSchemas": [
+        "creative_brief.v1",
+        "reference_manifest.v1",
+        "typography_spec.v1"
+      ],
+      "resultSchema": null,
+      "outputLogicalNames": ["generation_request.json"],
+      "outputSchemas": {"generation_request.json": "generation_request.v1"},
+      "maxAttempts": 1,
+      "required": true
+    },
+    {
+      "taskKey": "image_generate",
+      "label": "Generate one image",
+      "kind": "tool",
+      "agentPath": null,
+      "dependsOn": ["join_generation"],
+      "allowedTools": ["image_generate"],
+      "inputSchemas": ["generation_request.v1"],
+      "resultSchema": null,
+      "outputLogicalNames": ["thumbnail_base.png", "generation_metadata.json"],
+      "outputSchemas": {
+        "thumbnail_base.png": null,
+        "generation_metadata.json": "generation_metadata.v1"
+      },
+      "maxAttempts": 1,
+      "required": true
+    },
+    {
+      "taskKey": "image_validate",
+      "label": "Normalize and run deterministic image checks",
+      "kind": "deterministic",
+      "agentPath": null,
+      "dependsOn": ["image_generate"],
+      "allowedTools": [],
+      "inputSchemas": ["generation_request.v1", "typography_spec.v1"],
+      "resultSchema": null,
+      "outputLogicalNames": ["thumbnail_final.png", "deterministic_checks.json"],
+      "outputSchemas": {
+        "thumbnail_final.png": null,
+        "deterministic_checks.json": "deterministic_checks.v1"
+      },
+      "maxAttempts": 1,
+      "required": true
+    },
+    {
+      "taskKey": "quality_critique",
+      "label": "Critique image against evidence and required checks",
+      "kind": "agent",
+      "agentPath": "/root/qa-critic",
+      "dependsOn": ["image_validate"],
+      "allowedTools": ["seed_read", "artifact_publish", "evidence_record"],
+      "inputSchemas": [
+        "creative_brief.v1",
+        "reference_manifest.v1",
+        "typography_spec.v1",
+        "deterministic_checks.v1"
+      ],
+      "resultSchema": "agent_result.v1",
+      "outputLogicalNames": ["quality_report.json"],
+      "outputSchemas": {"quality_report.json": "quality_report.v1"},
+      "maxAttempts": 2,
+      "required": true
+    },
+    {
+      "taskKey": "bounded_repair",
+      "label": "Decide and apply at most one targeted repair",
+      "kind": "controller",
+      "agentPath": null,
+      "dependsOn": ["quality_critique"],
+      "allowedTools": ["image_generate"],
+      "inputSchemas": ["quality_report.v1"],
+      "resultSchema": null,
+      "outputLogicalNames": [
+        "thumbnail_final.png",
+        "deterministic_checks.json",
+        "quality_report.json",
+        "repair_record.json"
+      ],
+      "outputSchemas": {
+        "thumbnail_final.png": null,
+        "deterministic_checks.json": "deterministic_checks.v1",
+        "quality_report.json": "quality_report.v1",
+        "repair_record.json": "repair_record.v1"
+      },
+      "maxAttempts": 1,
+      "required": true
+    },
+    {
+      "taskKey": "learning_curate",
+      "label": "Record bounded evidence-linked learning",
+      "kind": "agent",
+      "agentPath": "/root/learning-curator",
+      "dependsOn": ["bounded_repair"],
+      "allowedTools": ["seed_read", "artifact_publish", "evidence_record"],
+      "inputSchemas": ["quality_report.v1", "repair_record.v1"],
+      "resultSchema": "agent_result.v1",
+      "outputLogicalNames": ["learning_entry.json"],
+      "outputSchemas": {"learning_entry.json": "learning_entry.v1"},
+      "maxAttempts": 2,
+      "required": true
+    },
+    {
+      "taskKey": "root_close",
+      "label": "Synthesize result and close run",
+      "kind": "agent",
+      "agentPath": "/root",
+      "dependsOn": ["learning_curate"],
+      "allowedTools": ["seed_read", "artifact_publish", "evidence_record"],
+      "inputSchemas": [
+        "quality_report.v1",
+        "learning_entry.v1"
+      ],
+      "resultSchema": "agent_result.v1",
+      "outputLogicalNames": ["root_result.json", "run_summary.md"],
+      "outputSchemas": {
+        "root_result.json": "agent_result.v1",
+        "run_summary.md": null
+      },
+      "maxAttempts": 2,
+      "required": true
+    },
+    {
+      "taskKey": "bundle_verify",
+      "label": "Build and verify immutable run bundle",
+      "kind": "deterministic",
+      "agentPath": null,
+      "dependsOn": ["root_close"],
+      "allowedTools": [],
+      "inputSchemas": ["agent_result.v1"],
+      "resultSchema": null,
+      "outputLogicalNames": ["bundle_manifest.json", "run_bundle.zip"],
+      "outputSchemas": {
+        "bundle_manifest.json": "bundle_manifest.v1",
+        "run_bundle.zip": null
+      },
+      "maxAttempts": 1,
+      "required": true
+    }
+  ],
+  "repairPolicy": {
+    "workflowRepairMaximum": 1,
+    "imageOrTypographyRepairMaximum": 1,
+    "schemaRepairDoesNotConsumeWorkflowRepair": true,
+    "providerRetryDoesNotConsumeWorkflowRepair": true,
+    "repairMustMatchFailedGate": true
+  },
+  "completionPolicy": {
+    "requiredTaskStatus": "SUCCEEDED",
+    "requiredSchemasMustValidate": true,
+    "requiredArtifactsMustVerify": true,
+    "requiredQualityChecksMustPass": true,
+    "bundleMustVerify": true
+  }
+}
